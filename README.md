@@ -31,7 +31,4 @@ Then connect pgAdmin (or any SQL client) to `localhost`, port `5433`, database `
 | `docker-compose.yaml` | Starts PostgreSQL and runs the ingest |
 | `requirements.txt` | Python dependencies |
 
-## Screenshots
 
-![Ingest finishing](images/ingest.png)
-![Data in pgAdmin](images/pgadmin.png)
