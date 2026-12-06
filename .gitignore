@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+data.csv.gz
+*.csv
+*.csv.gz
+.env

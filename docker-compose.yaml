@@ -1,0 +1,26 @@
+services:
+  pgdatabase:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: root
+      POSTGRES_DB: ny_taxi
+    ports:
+      - '5433:5432'
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U root -d ny_taxi']
+      interval: 5s
+      retries: 10
+
+  ingest:
+    build: .
+    depends_on:
+      pgdatabase:
+        condition: service_healthy
+    restart: 'no'
+    command: ['--user', 'root', '--password', 'root', '--host', 'pgdatabase', '--port', '5432', '--db', 'ny_taxi', '--table', 'yellow_taxi_trips']
+
+volumes:
+  pg_data:
